@@ -1,0 +1,74 @@
+# Pe on Vitruvian: make -f Makefile.vitruvian (then ./package-vitruvian.sh). The Jam build of Haiku is not used: rez (the
+# resource compiler of Pe) is built first, then the resources, libhekkel, Pe, and its language and extension add-ons.
+# Needs bison, flex, libpcre2-dev.
+OUT := out-vitruvian
+VOSFLAGS := $$(pkg-config --cflags vos)
+VOSLIBS := $$(pkg-config --libs vos) -lbe
+CXXFLAGS = -std=c++17 -O2 -Wall -Wno-multichar -Wno-sign-compare -Wno-overloaded-virtual -Wno-unknown-pragmas -Wno-format \
+	-fpermissive -fPIC -DPE_VITRUVIAN -D__HAIKU__ -DBONE_BUILD -include compat-vitruvian/pe_compat.h -Icompat-vitruvian -ISources $(VOSFLAGS)
+
+LIBSRC := HAppResFile.cpp HButtonBar.cpp HColorControl.cpp HColorPicker2.cpp HColorUtils.cpp HDialog.cpp HDialogViews.cpp \
+	HError.cpp HHelpWindow.cpp HLazyObject.cpp HPreferences.cpp HStream.cpp HTabSheet.cpp MAlert.cpp MTextAddOn.cpp MThread.cpp
+APPSRC := CCharObject.cpp CDiff.cpp CDiffWindow.cpp CDoc.cpp CDocIO.cpp CDocWindow.cpp CFilterChoiceDialog.cpp CFindDialog.cpp \
+	CFtpDialog.cpp CFtpListItem.cpp CFtpStream.cpp CGlossary.cpp CGoToLine.cpp CGrepBox.cpp CHtmlBar.cpp CInfoDialog.cpp \
+	CKeyCapturer.cpp CKeyMapper.cpp CLanguageInterface.cpp CLanguageAddOn.cpp CLineObject.cpp CListBox.cpp CLogin.cpp \
+	CMenuItem.cpp CMessageItem.cpp CMimeBox.cpp COpenSelection.cpp CPathsBox.cpp CPrefsDialog.cpp CProjectFile.cpp \
+	CProjectJamFile.cpp CProjectMakeFile.cpp CProjectRoster.cpp CRegex.cpp CStdErrBox.cpp CStdErrParser.cpp CUrlOpener.cpp \
+	CFontStyle.cpp Editorconfig.cpp MTextAddOnImpl.cpp PAbout.cpp PAddOn.cpp PApp.cpp PCmd.cpp PDoc.cpp PErrorWindow.cpp \
+	PFindFunctionDialog.cpp PGlossyWindow.cpp PGroupWindow.cpp PItalicMenuItem.cpp PJumpToProcedure.cpp PKeyDownFilter.cpp \
+	PLongAction.cpp PMessageWindow.cpp PProjectWindow.cpp PScrollBar.cpp PSplitter.cpp PStatus.cpp PText.cpp PTextBuffer.cpp \
+	PToolBar.cpp PTypeAHeadList.cpp Sstdio.cpp utf-support.cpp Utils.cpp
+RESRC := Bindings Cursor Dialog-Colorpicker Dialog-FontTabs Dialog-Ftp Dialog-Info Dialog-Login Dialog-Open Dialog-Preferences \
+	Dialog-Wrap HtmlPalette Icons Menus MimeInfo ToolBarIcons ToolBars UTF-Mappings UTF-Tables WordBreakTable
+
+LIBOBJ := $(addprefix $(OUT)/lib/,$(LIBSRC:.cpp=.o))
+APPOBJ := $(addprefix $(OUT)/app/,$(APPSRC:.cpp=.o))
+RSRC := $(addprefix $(OUT)/res/,$(addsuffix .rsrc,$(RESRC)))
+
+.DEFAULT_GOAL := all
+include addons.mk
+
+all: $(OUT)/Pe $(LANGUAGES) $(EXTENSIONS)
+
+# ---- rez
+REZOBJ := $(addprefix $(OUT)/rez/,RState.o SymbolTable.o rez.o REval.o RElem.o rez_parser.o rez_scanner.o)
+
+$(OUT)/rez/rez_parser.cpp: rez/Sources/rez_parser.y
+	mkdir -p $(OUT)/rez
+	bison --defines=$(OUT)/rez/rez_parser.cpp.h -o $@ $<
+
+$(OUT)/rez/rez_scanner.cpp: rez/Sources/rez_scanner.l $(OUT)/rez/rez_parser.cpp
+	flex -i -o $@ $<
+
+$(OUT)/rez/%.o: rez/Sources/%.cpp $(OUT)/rez/rez_parser.cpp
+	$(CXX) $(CXXFLAGS) -Wno-uninitialized -Wno-unused -Irez/Sources -I$(OUT)/rez -c $< -o $@
+
+$(OUT)/rez/%.o: $(OUT)/rez/%.cpp
+	$(CXX) $(CXXFLAGS) -Wno-uninitialized -Wno-unused -Irez/Sources -I$(OUT)/rez -c $< -o $@
+
+$(OUT)/rez/rez: $(REZOBJ)
+	$(CXX) -o $@ $(REZOBJ) $(VOSLIBS)
+
+# ---- resources
+$(OUT)/res/%.rsrc: Resources/%.r $(OUT)/rez/rez
+	mkdir -p $(OUT)/res
+	gcc -E -x c -ISources -IResources -o $(OUT)/res/$*.i $<
+	$(OUT)/rez/rez -t -ISources -IResources -o $@ $(OUT)/res/$*.i
+
+# ---- libhekkel and Pe
+$(OUT)/lib/%.o: Sources/%.cpp
+	mkdir -p $(OUT)/lib
+	$(CXX) $(CXXFLAGS) -DH_BUILDING_LIBHEKKEL -c $< -o $@
+
+$(OUT)/app/%.o: Sources/%.cpp
+	mkdir -p $(OUT)/app
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OUT)/libhekkel.so: $(LIBOBJ)
+	$(CXX) -shared -o $@ $(LIBOBJ) $(VOSLIBS)
+
+$(OUT)/Pe: $(APPOBJ) $(OUT)/libhekkel.so $(RSRC)
+	$(CXX) -rdynamic -o $@ $(APPOBJ) -L$(OUT) -Wl,-rpath,'$$ORIGIN' -lhekkel $(VOSLIBS) -ltracker -ltextencoding -lpcre2-8
+	xres -o $@ $(RSRC)
+
+.PHONY: all

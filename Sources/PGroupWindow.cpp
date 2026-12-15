@@ -266,9 +266,7 @@ void PGroupWindow::SetText(const BString& docText)
 		if (!EntryRef())
 			THROW(("Can only read local groups"));
 
-		node_ref nref;
-		nref.device = EntryRef()->device;
-		nref.node = EntryRef()->directory;
+		node_ref nref(EntryRef()->device(), EntryRef()->directory());
 		BDirectory d(&nref);
 		BEntry e;
 		vector<PEntryItem*> *lst = new vector<PEntryItem*>;

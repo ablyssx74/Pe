@@ -647,8 +647,7 @@ void CLocalDocIO::StopWatchingFile(bool stopDirectory)
 	watch_node(&fNodeRef, B_STOP_WATCHING, fTarget);
 
 	// if we get late messages, we don't want to deal with them
-	fNodeRef.device = -1;
-	fNodeRef.node = -1;
+	fNodeRef.set_to(-1, -1);
 
 	if (stopDirectory)
 		StopWatchingFolder();
@@ -662,14 +661,14 @@ void CLocalDocIO::HandleNodeMonitorMsg(BMessage* msg)
 
 	const char *name;
 	if ((opcode == B_ENTRY_CREATED
-			|| (opcode == B_ENTRY_MOVED && fNodeRef.node == -1))
+			|| (opcode == B_ENTRY_MOVED && fNodeRef.node() == -1))
 		&& msg->FindString("name", &name) == B_OK
 		&& !strcmp(name, fEntryRef->name))
 	{
 		if (!VerifyFile())
 			ReadDoc(false);
 	}
-	else if (msg->FindInt64("node") != fNodeRef.node)
+	else if (msg->FindInt64("node") != fNodeRef.node())
 	{
 		// filter out other stuff that comes from watching the directory
 		return;
@@ -681,7 +680,7 @@ void CLocalDocIO::HandleNodeMonitorMsg(BMessage* msg)
 		{
 			int64 directory;
 			if (msg->FindInt64("to directory", &directory) == B_OK)
-				fEntryRef->directory = directory;
+				fEntryRef->set_to(fEntryRef->device(), directory, fEntryRef->name);
 
 			const char *name;
 			if (msg->FindString("name", &name) == B_OK)
@@ -713,25 +712,27 @@ bool CLocalDocIO::MatchesNodeMonitorMsg(BMessage* msg)
 	if (opcode == B_ENTRY_REMOVED)
 	{
 		// the message is for us if it refers to our node-ref:
-		node_ref nref;
-		if (msg->FindInt64("node", &nref.node) == B_OK
-			&& msg->FindInt32("device", &nref.device) == B_OK
-			&& nref == fNodeRef)
+		int64 nodeNumber;
+		int32 deviceNumber;
+		if (msg->FindInt64("node", &nodeNumber) == B_OK
+			&& msg->FindInt32("device", &deviceNumber) == B_OK
+			&& node_ref(deviceNumber, nodeNumber) == fNodeRef)
 			return true;
 	}
 	else if (opcode == B_ENTRY_CREATED || opcode == B_ENTRY_MOVED)
 	{
 		// the message is for us if it refers to our parent folder and carries
 		// our name:
-		node_ref pref;
+		int64 parentNode;
+		int32 parentDevice;
 		BString name;
 		if (fEntryRef != NULL
-			&& (msg->FindInt64("directory", &pref.node) == B_OK
-				|| msg->FindInt64("to directory", &pref.node) == B_OK)
-			&& msg->FindInt32("device", &pref.device) == B_OK
+			&& (msg->FindInt64("directory", &parentNode) == B_OK
+				|| msg->FindInt64("to directory", &parentNode) == B_OK)
+			&& msg->FindInt32("device", &parentDevice) == B_OK
 			&& msg->FindString("name", &name) == B_OK
-			&& pref.device == fEntryRef->device
-			&& pref.node == fEntryRef->directory
+			&& parentDevice == fEntryRef->device()
+			&& parentNode == fEntryRef->directory()
 			&& name == fEntryRef->name)
 			return true;
 	}
