@@ -19,7 +19,7 @@ APPSRC := CCharObject.cpp CDiff.cpp CDiffWindow.cpp CDoc.cpp CDocIO.cpp CDocWind
 	PLongAction.cpp PMessageWindow.cpp PProjectWindow.cpp PScrollBar.cpp PSplitter.cpp PStatus.cpp PText.cpp PTextBuffer.cpp \
 	PToolBar.cpp PTypeAHeadList.cpp Sstdio.cpp utf-support.cpp Utils.cpp
 RESRC := Bindings Cursor Dialog-Colorpicker Dialog-FontTabs Dialog-Ftp Dialog-Info Dialog-Login Dialog-Open Dialog-Preferences \
-	Dialog-Wrap HtmlPalette Icons Menus MimeInfo ToolBarIcons ToolBars UTF-Mappings UTF-Tables WordBreakTable
+	Dialog-Wrap HtmlPalette Icons Menus MimeInfo Now ToolBarIcons ToolBars UTF-Mappings UTF-Tables WordBreakTable
 
 LIBOBJ := $(addprefix $(OUT)/lib/,$(LIBSRC:.cpp=.o))
 APPOBJ := $(addprefix $(OUT)/app/,$(APPSRC:.cpp=.o))

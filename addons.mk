@@ -163,7 +163,7 @@ $(OUT)/Extensions/PrefixLines: $(OUT)/ext/PrefixLines/PrefixLines.o
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/PrefixLines/PrefixLines.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) 
 
-$(OUT)/ext/PrefixLines/PrefixLines.o: Extensions/PrefixLines.cpp $(OUT)/ext/prefix.r.h
+$(OUT)/ext/PrefixLines/PrefixLines.o: Extensions/PrefixLines.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -175,7 +175,7 @@ $(OUT)/Extensions/BeBookFetch: $(OUT)/ext/BeBookFetch/BeBookFetch.o
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/BeBookFetch/BeBookFetch.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) 
 
-$(OUT)/ext/BeBookFetch/BeBookFetch.o: Extensions/BeBookFetch.cpp
+$(OUT)/ext/BeBookFetch/BeBookFetch.o: Extensions/BeBookFetch.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -183,7 +183,7 @@ $(OUT)/Extensions/BeHappy: $(OUT)/ext/BeHappy/BeHappy.o
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/BeHappy/BeHappy.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) 
 
-$(OUT)/ext/BeHappy/BeHappy.o: Extensions/BeHappy.cpp
+$(OUT)/ext/BeHappy/BeHappy.o: Extensions/BeHappy.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -191,7 +191,7 @@ $(OUT)/Extensions/Copy\ lines\ containing: $(OUT)/ext/Copy_lines_containing/Copy
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/Copy_lines_containing/CopyContaining.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) -lpcre2-posix -lpcre2-8
 
-$(OUT)/ext/Copy_lines_containing/CopyContaining.o: Extensions/CopyContaining.cpp $(OUT)/ext/copycon.r.h
+$(OUT)/ext/Copy_lines_containing/CopyContaining.o: Extensions/CopyContaining.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -203,7 +203,7 @@ $(OUT)/Extensions/Cut\ lines\ containing: $(OUT)/ext/Cut_lines_containing/CutCon
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/Cut_lines_containing/CutContaining.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) -lpcre2-posix -lpcre2-8
 
-$(OUT)/ext/Cut_lines_containing/CutContaining.o: Extensions/CutContaining.cpp
+$(OUT)/ext/Cut_lines_containing/CutContaining.o: Extensions/CutContaining.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -211,7 +211,7 @@ $(OUT)/Extensions/Expand\ tabs: $(OUT)/ext/Expand_tabs/ConvertTabs.o
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/Expand_tabs/ConvertTabs.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) 
 
-$(OUT)/ext/Expand_tabs/ConvertTabs.o: Extensions/ConvertTabs.cpp
+$(OUT)/ext/Expand_tabs/ConvertTabs.o: Extensions/ConvertTabs.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -219,7 +219,7 @@ $(OUT)/Extensions/Replace\ as\ tabs: $(OUT)/ext/Replace_as_tabs/ConvertTabs.o
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/Replace_as_tabs/ConvertTabs.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) 
 
-$(OUT)/ext/Replace_as_tabs/ConvertTabs.o: Extensions/ConvertTabs.cpp
+$(OUT)/ext/Replace_as_tabs/ConvertTabs.o: Extensions/ConvertTabs.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -227,7 +227,7 @@ $(OUT)/Extensions/HeaderGuard: $(OUT)/ext/HeaderGuard/HeaderGuard.o
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/HeaderGuard/HeaderGuard.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) 
 
-$(OUT)/ext/HeaderGuard/HeaderGuard.o: Extensions/HeaderGuard.cpp
+$(OUT)/ext/HeaderGuard/HeaderGuard.o: Extensions/HeaderGuard.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -235,7 +235,7 @@ $(OUT)/Extensions/HeaderHeader: $(OUT)/ext/HeaderHeader/HeaderHeader.o
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/HeaderHeader/HeaderHeader.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) -ltracker
 
-$(OUT)/ext/HeaderHeader/HeaderHeader.o: Extensions/HeaderHeader.cpp
+$(OUT)/ext/HeaderHeader/HeaderHeader.o: Extensions/HeaderHeader.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -243,7 +243,7 @@ $(OUT)/Extensions/ImageToC: $(OUT)/ext/ImageToC/ImageToC.o
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/ImageToC/ImageToC.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) -ltranslation
 
-$(OUT)/ext/ImageToC/ImageToC.o: Extensions/ImageToC.cpp
+$(OUT)/ext/ImageToC/ImageToC.o: Extensions/ImageToC.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -251,7 +251,7 @@ $(OUT)/Extensions/Pipe: $(OUT)/ext/Pipe/Pipe.o
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/Pipe/Pipe.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) 
 
-$(OUT)/ext/Pipe/Pipe.o: Extensions/Pipe.cpp $(OUT)/ext/Pipe.dlog.r.h
+$(OUT)/ext/Pipe/Pipe.o: Extensions/Pipe.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -263,7 +263,7 @@ $(OUT)/Extensions/HTMLImage: $(OUT)/ext/HTMLImage/HTMLImage.o
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/HTMLImage/HTMLImage.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) 
 
-$(OUT)/ext/HTMLImage/HTMLImage.o: Extensions/HTMLImage.cpp $(OUT)/ext/HTMLImage.dlog.r.h
+$(OUT)/ext/HTMLImage/HTMLImage.o: Extensions/HTMLImage.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -275,7 +275,7 @@ $(OUT)/Extensions/HTMLAnchor: $(OUT)/ext/HTMLAnchor/HTMLAnchor.o
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/HTMLAnchor/HTMLAnchor.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) 
 
-$(OUT)/ext/HTMLAnchor/HTMLAnchor.o: Extensions/HTMLAnchor.cpp $(OUT)/ext/HTMLAnchor.dlog.r.h
+$(OUT)/ext/HTMLAnchor/HTMLAnchor.o: Extensions/HTMLAnchor.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -287,7 +287,7 @@ $(OUT)/Extensions/ROT13: $(OUT)/ext/ROT13/ROT13.o
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/ROT13/ROT13.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) 
 
-$(OUT)/ext/ROT13/ROT13.o: Extensions/ROT13.cpp
+$(OUT)/ext/ROT13/ROT13.o: Extensions/ROT13.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -295,11 +295,11 @@ $(OUT)/Extensions/drieuxCaps: $(OUT)/ext/drieuxCaps/drieuxCaps.o $(OUT)/ext/drie
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/drieuxCaps/drieuxCaps.o $(OUT)/ext/drieuxCaps/JRandom.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) 
 
-$(OUT)/ext/drieuxCaps/drieuxCaps.o: Extensions/drieuxCaps.cpp
+$(OUT)/ext/drieuxCaps/drieuxCaps.o: Extensions/drieuxCaps.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
-$(OUT)/ext/drieuxCaps/JRandom.o: Extensions/JRandom.cpp
+$(OUT)/ext/drieuxCaps/JRandom.o: Extensions/JRandom.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 
@@ -307,7 +307,7 @@ $(OUT)/Extensions/WebPaste: $(OUT)/ext/WebPaste/WebPaste.o
 	mkdir -p $(OUT)/Extensions
 	$(CXX) -shared -o "$@" $(OUT)/ext/WebPaste/WebPaste.o -L$(OUT) -lhekkel -Wl,-rpath,'$$ORIGIN/..' $(VOSLIBS) 
 
-$(OUT)/ext/WebPaste/WebPaste.o: Extensions/WebPaste.cpp
+$(OUT)/ext/WebPaste/WebPaste.o: Extensions/WebPaste.cpp $(OUT)/ext/prefix.r.h $(OUT)/ext/copycon.r.h $(OUT)/ext/Pipe.dlog.r.h $(OUT)/ext/HTMLImage.dlog.r.h $(OUT)/ext/HTMLAnchor.dlog.r.h
 	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"
 

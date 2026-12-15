@@ -24,6 +24,8 @@ langs = entries('Languages/Sources/Jamfile', 'PeLanguage')
 exts = [e for e in entries('Extensions/Jamfile', 'PeExtension') if e[0] not in SKIP_EXT]
 
 lang_targets, ext_targets, rsrc_all = [], [], set()
+# some extensions include a header that another one's resource makes (CutContaining.cpp uses copycon.r.h)
+all_hdrs = ' '.join('$(OUT)/ext/%s' % r.replace('.r', '.r.h') for e in exts for r in e[5])
 rules = []
 for name, srcs, libs, hek, pe, rsrc in langs:
     objs = []
@@ -47,9 +49,7 @@ for name, srcs, libs, hek, pe, rsrc in exts:
     rules.append('%s: %s\n\tmkdir -p $(OUT)/Extensions\n\t$(CXX) -shared -o "$@" %s -L$(OUT) -lhekkel -Wl,-rpath,\'$$ORIGIN/..\' $(VOSLIBS) %s' % (
         target, ' '.join(objs), ' '.join(objs), extra))
     for s, o in zip(srcs, objs):
-        hdr = ''
-        if rsrc:
-            hdr = ' ' + ' '.join('$(OUT)/ext/%s' % r.replace('.r', '.r.h') for r in rsrc)
+        hdr = ' ' + all_hdrs
         rules.append('%s: Extensions/%s%s\n\tmkdir -p $(dir $@)\n\t$(CXX) $(CXXFLAGS) -I$(OUT)/ext -IExtensions -c "$<" -o "$@"' % (o, s, hdr))
     for r in rsrc:
         mk_hdr = '$(OUT)/ext/%s' % r.replace('.r', '.r.h')
