@@ -1,11 +1,10 @@
 #!/bin/sh
-# Builds pe_<version>_amd64.deb (run make -f Makefile.vitruvian first). The package installs only on the vos version it was
-# built on. Pe finds its Languages, Extensions and Documentation next to itself, so it is installed as a folder.
+# Builds pe_<version>_amd64.deb (run make -f Makefile.vitruvian first, on vos 0.7.0+git250). The package installs on 0.7 from
+# that build on (checked against 0.7.0+git262), and not on 0.8 until that has been checked. Pe finds its Languages, Extensions and Documentation next to itself, so it is installed as a folder.
 set -e
 umask 022   # (the folders in the package must not be group-writable)
 cd "$(dirname "$0")"
-ver=$(tr -d ' \r\n' < VERSION)-2
-vos=$(dpkg-query -W -f='${Version}' vos)
+ver=$(tr -d ' \r\n' < VERSION)-3
 root=$(mktemp -d)
 chmod 755 "$root"
 app="$root/system/apps/Pe"
@@ -35,7 +34,7 @@ Package: pe
 Version: $ver
 Architecture: amd64
 Maintainer: ablyssx74 <noreply@users.noreply.github.com>
-Depends: vos (= $vos), libc6, libstdc++6, libpcre2-8-0, libpcre2-posix3
+Depends: vos (>= 0.7.0+git250), vos (<< 0.8~), libc6, libstdc++6, libpcre2-8-0, libpcre2-posix3
 Section: editors
 Priority: optional
 Description: Pe, a programmer's text editor, for Vitruvian
