@@ -4,7 +4,7 @@
 set -e
 umask 022   # (the folders in the package must not be group-writable)
 cd "$(dirname "$0")"
-ver=$(tr -d ' \r\n' < VERSION)-1
+ver=$(tr -d ' \r\n' < VERSION)-2
 vos=$(dpkg-query -W -f='${Version}' vos)
 root=$(mktemp -d)
 chmod 755 "$root"
@@ -13,6 +13,8 @@ mkdir -p "$root/DEBIAN" "$app/Languages" "$app/Extensions" "$root/usr/bin" "$roo
 	"$root/system/data/deskbar/menu/Applications"
 install -m 755 out-vitruvian/Pe "$app/Pe"
 install -m 755 out-vitruvian/libhekkel.so "$app/libhekkel.so"
+install -m 755 out-vitruvian/lpe "$app/lpe"
+ln -s /system/apps/Pe/lpe "$root/usr/bin/lpe"
 for f in out-vitruvian/Languages/*; do install -m 755 "$f" "$app/Languages/$(basename "$f")"; done
 for f in out-vitruvian/Extensions/*; do install -m 755 "$f" "$app/Extensions/$(basename "$f")"; done
 cp -r doc "$app/Documentation"
@@ -39,6 +41,6 @@ Priority: optional
 Description: Pe, a programmer's text editor, for Vitruvian
  Pe, the programmer's editor of Haiku (BeOS) by Maarten Hekkelman: syntax highlighting and a function menu for many
  languages, regular-expression search and replace, grep, diff, projects of Makefiles and Jamfiles, and extensions. Installed in
- /system/apps/Pe.
+ /system/apps/Pe. The lpe command opens files in Pe from a terminal and waits until they are closed.
 EOC
 dpkg-deb --root-owner-group --build "$root" "pe_${ver}_amd64.deb"

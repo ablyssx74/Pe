@@ -99,6 +99,28 @@ void OpenInPe(entry_ref& doc, int lineNr, int colNr)
 		DoError("Could not find Pe!");
 	
 	status_t err;
+#ifdef PE_VITRUVIAN
+	// The window's thread is what lpe waits for, and Pe names it in its answer to the message. (Looking for it among the
+	// threads of a Pe just started, as on Haiku, finds another window's here.) A Pe that is not running is started with the
+	// message and then asked with the same one: it has the window by then, and answers with it.
+	team_id team = be_roster->TeamFor(&pe);
+	if (team < 0) {
+		err = be_roster->Launch(&pe, &msg, &team);
+		if (err) DoError("Error launching Pe (%s)", strerror(err));
+	}
+
+	int32 tid = -1;
+	for (int tries = 0; tries < 100; tries++) {
+		BMessenger msr(NULL, team);
+		if (msr.IsValid() && msr.SendMessage(&msg, &reply) == B_OK
+			&& reply.FindInt32("thread", &tid) == B_OK)
+			break;
+		snooze(100*1000);
+	}
+	if (tid < 0)
+		DoError("No Thread ID in reply");
+	threads.push_back(tid);
+#else
 	if (!be_roster->IsRunning(&pe))
 	{
 		team_id team;
@@ -142,6 +164,7 @@ void OpenInPe(entry_ref& doc, int lineNr, int colNr)
 		else
 			DoError("No Thread ID in reply");
 	}
+#endif
 
 } /* OpenInPe */
 
@@ -161,6 +184,12 @@ void OpenInPeDiff(const BString filename1, const BString filename2)
 	msg.AddString("argv", "--diff");
 	msg.AddString("argv", filename1);
 	msg.AddString("argv", filename2);
+#ifdef PE_VITRUVIAN
+	// (Pe looks for relative names from here)
+	char cwd[B_PATH_NAME_LENGTH];
+	if (getcwd(cwd, sizeof(cwd)) != NULL)
+		msg.AddString("cwd", cwd);
+#endif
 
 	team_id team;
 	status_t err = be_roster->Launch(&pe, &msg, &team);
@@ -368,8 +397,15 @@ int main(int argc, char *argv[])
 	
 	for (ti = threads.begin(); ti != threads.end(); ti++)
 	{
+#ifdef PE_VITRUVIAN
+		// (wait_for_thread() returns at once for another program's thread here)
+		thread_info info;
+		while (get_thread_info(*ti, &info) == B_OK)
+			snooze(200*1000);
+#else
 		status_t l;
 		wait_for_thread((*ti), &l);
+#endif
 //		status_t err = wait_for_thread((*ti), &l);
 //		if (err) DoError("Error waiting for thread: %s", strerror(err));
 	}

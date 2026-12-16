@@ -28,7 +28,12 @@ RSRC := $(addprefix $(OUT)/res/,$(addsuffix .rsrc,$(RESRC)))
 .DEFAULT_GOAL := all
 include addons.mk
 
-all: $(OUT)/Pe $(LANGUAGES) $(EXTENSIONS)
+all: $(OUT)/Pe $(OUT)/lpe $(LANGUAGES) $(EXTENSIONS)
+
+# ---- lpe, which opens files in Pe from a terminal
+$(OUT)/lpe: lpe/lpe.cpp
+	mkdir -p $(OUT)
+	$(CXX) $(CXXFLAGS) -o $@ $< $(VOSLIBS)
 
 # ---- rez
 REZOBJ := $(addprefix $(OUT)/rez/,RState.o SymbolTable.o rez.o REval.o RElem.o rez_parser.o rez_scanner.o)

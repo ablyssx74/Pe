@@ -899,8 +899,15 @@ void PApp::MessageReceived(BMessage *msg)
 					w = dynamic_cast<CDocWindow*>(OpenWindow(doc));
 				else
 				{
-					w = NewWindow(NULL);
-					w->SetEntryRef(&doc);
+#ifdef PE_VITRUVIAN
+					// lpe asks twice when it has just started Pe: a new file's window is already there the second time
+					w = dynamic_cast<CDocWindow*>(CDoc::FindDoc(doc));
+					if (!w)
+#endif
+					{
+						w = NewWindow(NULL);
+						w->SetEntryRef(&doc);
+					}
 				}
 
 				int32 lineNr;
