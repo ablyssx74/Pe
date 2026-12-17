@@ -73,7 +73,7 @@ $(OUT)/libhekkel.so: $(LIBOBJ)
 	$(CXX) -shared -o $@ $(LIBOBJ) $(VOSLIBS)
 
 $(OUT)/Pe: $(APPOBJ) $(OUT)/libhekkel.so $(RSRC)
-	$(CXX) -rdynamic -o $@ $(APPOBJ) -L$(OUT) -Wl,-rpath,'$$ORIGIN' -lhekkel $(VOSLIBS) -ltracker -ltextencoding -lpcre2-8
+	$(CXX) -rdynamic -o $@ $(APPOBJ) -L$(OUT) -Wl,-rpath,'$$ORIGIN:/usr/lib/pe' -lhekkel $(VOSLIBS) -ltracker -ltextencoding -lpcre2-8
 	xres -o $@ $(RSRC)
 
 .PHONY: all

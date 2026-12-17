@@ -180,6 +180,12 @@ PApp::PApp()
 
 		BPath dir;
 		FailOSErr(appName.GetParent(&dir));
+#ifdef PE_VITRUVIAN
+		// Installed, only the program is in /system/apps: Languages, Documentation and (as a link to /system/add-ons/Pe) Extensions
+		// are in /system/data/Pe. A build that has its Languages beside it uses those.
+		if (!BEntry((BString(dir.Path()) << "/Languages").String(), true).Exists())
+			dir.SetTo("/system/data/Pe");
+#endif
 		FailOSErr(gAppDir.SetTo(dir.Path()));
 
 		fOpenPanel = new BFilePanel();
@@ -1096,6 +1102,10 @@ void PApp::DisplayInBrowser(const entry_ref& doc)
 		string url = "file://";
 		url += path.Path();
 
+#ifdef PE_VITRUVIAN
+		// "url" is what NetPositive read; NetPlus takes the file itself
+		msg.AddRef("refs", &doc);
+#endif
 		msg.AddString("url", url.c_str());
 		if (be_roster->Launch("text/html", &msg) == B_LAUNCH_FAILED)
 			THROW(("Could not launch browser"));
