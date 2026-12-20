@@ -5,7 +5,7 @@
 set -e
 umask 022   # (the folders in the package must not be group-writable)
 cd "$(dirname "$0")"
-ver=$(tr -d ' \r\n' < VERSION)-4
+ver=$(tr -d ' \r\n' < VERSION)-5
 root=$(mktemp -d)
 chmod 755 "$root"
 data="$root/system/data/Pe"
@@ -53,10 +53,11 @@ if [ -d "$old" ]; then
 	find "$old" -depth -type d -empty -delete
 	if [ -d "$old" ]; then echo "Pe: files that were not Pe's are kept in $old"; fi
 fi
-# a .deb carries no file attributes, and icons and signatures are looked up in them: copied from the resources (this also
-# copies Pe's dialogs and menus, a few dozen kilobytes; resattr says it cannot copy the resources that have no name, which Pe
-# does not need as attributes)
-resattr -O -o /system/apps/Pe /system/apps/Pe > /dev/null 2>&1 || true
+# a .deb carries no file attributes, and icons and signatures are looked up in them: copied from the resources. Only the
+# application metadata (-m: signature, icon, version, file types). All of Pe's resources are 78 attributes, 43 KB, and
+# even the metadata is 5.5 KB: a file system that limits the attributes of a file (ext4: about 4 KB) takes the signature and
+# the icon, which come first, and refuses the last file-type icons (resattr then exits with an error, hence the || true)
+resattr -m -O -o /system/apps/Pe /system/apps/Pe > /dev/null 2>&1 || true
 mimeset -f /system/apps/Pe || true
 END
 chmod 755 "$root/DEBIAN/postinst"
