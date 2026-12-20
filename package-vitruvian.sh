@@ -5,7 +5,7 @@
 set -e
 umask 022   # (the folders in the package must not be group-writable)
 cd "$(dirname "$0")"
-ver=$(tr -d ' \r\n' < VERSION)-5
+ver=$(tr -d ' \r\n' < VERSION)-6
 root=$(mktemp -d)
 chmod 755 "$root"
 data="$root/system/data/Pe"
