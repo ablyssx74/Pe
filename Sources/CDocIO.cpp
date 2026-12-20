@@ -189,7 +189,10 @@ static bool CopyFile(BEntry& srcEntry, BEntry& dstEntry)
 			dstFile.Write(buf, bytesRead);
 		}
 		CopyAttributes(srcFile, dstFile);
-		FailOSErr(dstFile.SetCreationTime(created));
+		// the creation time is read-only on Vitruvian (B_NOT_SUPPORTED): the backup keeps the time it was made
+		status_t crtimeResult = dstFile.SetCreationTime(created);
+		if (crtimeResult != B_OK && crtimeResult != B_NOT_SUPPORTED)
+			FailOSErr(crtimeResult);
 		dstFile.Sync();
 	}
 	catch (HErr& e)
